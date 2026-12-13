@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>MESH</title><meta name="application-name" content="MESH"><meta name="apple-mobile-web-app-title" content="MESH"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b6e79"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 width=%22512%22 height=%22512%22%3E%3Cdefs%3E%3ClinearGradient id=%22pa%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23042a2e%22/%3E%3Cstop offset=%221%22 stop-color=%22%23010b0c%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22pl%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23d3e5e7%22/%3E%3Cstop offset=%221%22 stop-color=%22%2368a5ac%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22pd%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a616a%22/%3E%3Cstop offset=%221%22 stop-color=%22%2305353a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2239%22 height=%2239%22 rx=%2210%22 fill=%22url(%23pa)%22 stroke=%22%230b6e79%22 stroke-opacity=%22.45%22 stroke-width=%221%22/%3E%3Cpolygon points=%227.0,10 12.2,15 12.2,34 7.0,29%22 fill=%22url(%23pl)%22/%3E%3Cpolygon points=%2212.2,15 17.4,10 17.4,29 12.2,34%22 fill=%22url(%23pd)%22/%3E%3Cpolygon points=%2217.4,10 22.6,15 22.6,34 17.4,29%22 fill=%22url(%23pl)%22/%3E%3Cpolygon points=%2222.6,15 27.8,10 27.8,29 22.6,34%22 fill=%22url(%23pd)%22/%3E%3Cpolygon points=%2227.8,10 33.0,15 33.0,34 27.8,29%22 fill=%22url(%23pl)%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 </head><body>
-<script>try{if(localStorage.getItem('smartcl-unlocked')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<script>document.documentElement.classList.add('locked')</script>
 <style>
 /* layout: size entry and settings left, cut list right; stacks on phone */
 :root{--bg:#eef1f2;--panel:#fff;--fg:#17252b;--mute:#566a72;--line:#ccd6da;--accent:#0b6e79;--bad:#b3261e;--blue:#0b57d0;
@@ -83,10 +83,7 @@ html.locked main{display:none!important}html.locked body{overflow:hidden}
 html.locked #lk{display:flex;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--fg)}
 #lk .box{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center}
 #lk h2{margin:0 0 6px;font-size:1.3rem}#lk p{margin:0 0 14px;color:var(--mute);font-size:.9rem;line-height:1.5}#lk p a{color:var(--accent);font-weight:700;text-decoration:none}
-#lk input{width:100%;font:inherit;font-size:max(16px,1.4rem);text-align:center;letter-spacing:.3em;padding:10px}
-#lk button{width:100%;margin-top:10px;padding:11px;font-size:16px}#lk .err{min-height:1.3em;margin-top:8px;color:var(--bad);font-size:.9rem}
-#lk.shake .box{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){#lk.shake .box{animation:none}}
+#lk button{width:100%;margin-top:10px;padding:11px;font-size:16px}#lk #lk-msg{overflow-wrap:anywhere;color:var(--fg)}#lk p.help{margin:16px 0 0}
 #tut{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100% - 24px);overflow:auto;padding:18px;display:none}
 #tut[open]{display:block}
 #tut::backdrop{background:#000a}
@@ -110,13 +107,13 @@ html.locked #lk{display:flex;position:fixed;inset:0;z-index:99999;align-items:ce
 #kp .fn{font-size:18px}#kp .go{background:var(--accent);color:#fff;border-color:var(--accent);font-size:16px}
 body.kpon{padding-bottom:300px}
 </style>
-<div id="lk" role="dialog" aria-modal="true" aria-label="Enter code">
+<div id="lk" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="box">
     <h2>Smart.CL</h2>
-    <p>You need to purchase this app.<br>Contact this Telegram: <a href="https://t.me/Muzammil377" target="_blank" rel="noopener">@Muzammil377</a></p>
-    <input id="lk-in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6-digit code">
-    <div class="err" id="lk-err" aria-live="polite"></div>
-    <button id="lk-go" type="button">Unlock</button>
+    <p id="lk-msg" aria-live="polite">Loading...</p>
+    <button id="lk-login" type="button" hidden>Sign in with Google</button>
+    <button id="lk-other" type="button" hidden>Use another account</button>
+    <p class="help">To purchase or change phone, contact Telegram: <a href="https://t.me/Muzammil377" target="_blank" rel="noopener">@Muzammil377</a></p>
   </div>
 </div>
 <main>
@@ -633,47 +630,7 @@ const showFirst=()=>{
   openTut();
 };
 if(document.documentElement.classList.contains('locked'))window.addEventListener('smartcl-unlocked',showFirst,{once:true});else showFirst();
-(function(){
-  var SECRET='CZYU5BPRFG6JGFVFHDJMNDGGPWNUQUMQ'; // base32 TOTP secret (SHA-1, 6 digits, 30 s)
-  var lk=document.getElementById('lk'),inp=document.getElementById('lk-in'),err=document.getElementById('lk-err');
-  function b32(t){
-    var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',bits=0,val=0,out=[];
-    t=t.replace(/=+$/,'').toUpperCase();
-    for(var i=0;i<t.length;i++){val=(val<<5)|A.indexOf(t[i]);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}
-    return new Uint8Array(out);
-  }
-  async function code(counter){
-    var key=await crypto.subtle.importKey('raw',b32(SECRET),{name:'HMAC',hash:'SHA-1'},false,['sign']);
-    var buf=new ArrayBuffer(8),dv=new DataView(buf);
-    dv.setUint32(0,Math.floor(counter/4294967296));dv.setUint32(4,counter>>>0);
-    var h=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf)),o=h[19]&15;
-    var n=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3];
-    return ('000000'+(n%1000000)).slice(-6);
-  }
-  async function verify(v){
-    v=String(v).replace(/\D/g,'');if(v.length!==6)return false;
-    var c=Math.floor(Date.now()/30000);
-    for(var d=-1;d<=1;d++){if(await code(c+d)===v)return true} // 30 s clock drift either way
-    return false;
-  }
-  async function go(){
-    var good=false;
-    try{good=await verify(inp.value)}catch(e){err.textContent='This browser cannot check codes.';return}
-    if(good){
-      try{localStorage.setItem('smartcl-unlocked','1')}catch(e){}
-      document.documentElement.classList.remove('locked');
-      window.dispatchEvent(new Event('smartcl-unlocked'));
-    }else{
-      err.textContent='Wrong code';inp.value='';
-      lk.classList.remove('shake');void lk.offsetWidth;lk.classList.add('shake');
-    }
-  }
-  document.getElementById('lk-go').addEventListener('click',go);
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
-  inp.addEventListener('input',function(){if(inp.value.replace(/\D/g,'').length===6)go()});
-  if(document.documentElement.classList.contains('locked'))setTimeout(function(){inp.focus()},50);
-})();
-
 </script>
 
+<script type="module" src="firebase-lock.js"></script>
 </body></html>
