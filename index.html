@@ -1,0 +1,679 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>MESH</title><meta name="application-name" content="MESH"><meta name="apple-mobile-web-app-title" content="MESH"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b6e79"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 width=%22512%22 height=%22512%22%3E%3Cdefs%3E%3ClinearGradient id=%22pa%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23042a2e%22/%3E%3Cstop offset=%221%22 stop-color=%22%23010b0c%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22pl%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23d3e5e7%22/%3E%3Cstop offset=%221%22 stop-color=%22%2368a5ac%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22pd%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a616a%22/%3E%3Cstop offset=%221%22 stop-color=%22%2305353a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2239%22 height=%2239%22 rx=%2210%22 fill=%22url(%23pa)%22 stroke=%22%230b6e79%22 stroke-opacity=%22.45%22 stroke-width=%221%22/%3E%3Cpolygon points=%227.0,10 12.2,15 12.2,34 7.0,29%22 fill=%22url(%23pl)%22/%3E%3Cpolygon points=%2212.2,15 17.4,10 17.4,29 12.2,34%22 fill=%22url(%23pd)%22/%3E%3Cpolygon points=%2217.4,10 22.6,15 22.6,34 17.4,29%22 fill=%22url(%23pl)%22/%3E%3Cpolygon points=%2222.6,15 27.8,10 27.8,29 22.6,34%22 fill=%22url(%23pd)%22/%3E%3Cpolygon points=%2227.8,10 33.0,15 33.0,34 27.8,29%22 fill=%22url(%23pl)%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+</head><body>
+<script>try{if(localStorage.getItem('smartcl-unlocked')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<style>
+/* layout: size entry and settings left, cut list right; stacks on phone */
+:root{--bg:#eef1f2;--panel:#fff;--fg:#17252b;--mute:#566a72;--line:#ccd6da;--accent:#0b6e79;--bad:#b3261e;--blue:#0b57d0;
+--body:Inter,system-ui,sans-serif;--head:"Space Grotesk",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181b;--panel:#182428;--fg:#e6eef0;--mute:#9db0b7;--line:#2e4046;--accent:#55c2cd;--bad:#ff8a80;--blue:#8ab4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181b;--panel:#182428;--fg:#e6eef0;--mute:#9db0b7;--line:#2e4046;--accent:#55c2cd;--bad:#ff8a80;--blue:#8ab4ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+h1,h2{font-family:var(--head);margin:0}h1{grid-column:1/-1;font-size:24px}h2{font-size:16px;margin-bottom:10px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.col{display:grid;gap:16px;min-width:0}
+textarea,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%}
+textarea{font-size:18px;min-height:180px;font-variant-numeric:tabular-nums}
+input{font-size:16px;padding:5px}
+p{color:var(--mute);margin:8px 0 0}#err{color:var(--bad);white-space:pre-line}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-size:12px}td{font-size:16px}
+.groups>div{display:flex;flex-direction:column}.groups button{margin-top:auto}.groups table{margin-bottom:10px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+h3{margin:0;font:600 15px var(--head);color:var(--accent)}
+nav{grid-column:1/-1}nav{display:flex;flex-wrap:wrap;gap:8px}nav button{margin:0}tr.no td{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);font-weight:600}td.why{white-space:normal}.strip{display:flex;height:12px;margin-top:5px;border:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}.strip i{background:var(--accent);box-shadow:inset -2px 0 0 var(--panel)}#pairs td,#pairs th{padding:7px 3px;font-size:13px}.tick{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:18px;color:var(--fg);cursor:pointer}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}.tick.on span{text-decoration:line-through;opacity:.5}.tall .tick{color:var(--blue);font-weight:700}tr.tall td{color:var(--blue);font-weight:700}.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:8px 0}.bar{display:flex;gap:4px;align-items:end;min-width:0}.bar label{min-width:0}.bar button{margin:0;padding:7px 10px}.chips,.add{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button,.add button{margin:0}.add input{width:150px}label{font-size:13px;color:var(--mute)}.bad{color:var(--bad)}td.cuts{white-space:normal}[hidden]{display:none!important}
+button{font:600 14px var(--body);background:var(--accent);color:var(--panel);border:0;border-radius:4px;padding:9px 14px;margin-top:12px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#menubtn{margin:0;font-size:22px;line-height:1;padding:8px 13px}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:min(340px,92vw)}
+dialog::backdrop{background:#0008}
+#menu{margin:0 0 0 auto;top:calc(64px + env(safe-area-inset-top,0px));right:max(16px,calc((100vw - 1000px)/2));width:min(270px,calc(100vw - 32px));max-height:calc(100% - 80px);padding:8px;overflow:auto}
+#menu::backdrop{background:#0004}
+#menu .item{display:block;width:100%;margin:0 0 6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-align:left;font-size:16px}
+#menu #ac{background:#c63a32;color:#fff;text-align:center;margin:8px 0 0}
+#menu h3{margin:10px 0 6px}#menu ol{margin:0;padding-left:20px;line-height:1.5;font-size:14px}
+.list{list-style:none;margin:0 0 6px;padding:0;max-height:220px;overflow:auto}.list li{display:flex;gap:6px}.list li .item:last-child:not(:first-child){width:auto}
+.hue{-webkit-appearance:none;appearance:none;height:14px;padding:0;border-radius:7px;background:linear-gradient(90deg,#888,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--panel);border:4px solid var(--fg)}
+#sample b{color:var(--blue)}#sample{color:var(--fg);font-size:18px}
+:root{--ink:24%}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:80%}}:root[data-theme="dark"]{--ink:80%}
+:root.ownText{--fg:hsl(var(--th) 75% var(--ink))}:root.ownText[data-theme],:root.ownText:not([data-theme]){--fg:hsl(var(--th) 75% var(--ink))}
+:root.ownMark:root{--blue:hsl(var(--mh) 85% calc(var(--ink) + 10%))}
+:root.ownText:root{--fg:hsl(var(--th) 75% var(--ink))}
+.ownText td,.ownText textarea,.ownText .tick{color:var(--fg)}.ownText tr.tall td,.ownText .tall .tick{color:var(--blue)}.ownText tr.no td{color:var(--bad)}.ownText tr.no.tall td{color:var(--blue)}
+:root[data-theme="light"]{--bg:#eef1f2;--panel:#ffffff;--fg:#17252b;--mute:#566a72;--line:#ccd6da;--accent:#0b6e79;--bad:#b3261e;--blue:#0b57d0;--ink:24%;color-scheme:light}
+:root[data-theme="dark"]{--bg:#10181b;--panel:#182428;--fg:#e6eef0;--mute:#9db0b7;--line:#2e4046;--accent:#55c2cd;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="amoled"]{--bg:#000000;--panel:#0a0a0a;--fg:#ffffff;--mute:#a0a0a0;--line:#262626;--accent:#3ddc97;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="midnight"]{--bg:#0b1020;--panel:#131a30;--fg:#e4ebff;--mute:#9aa8cf;--line:#26304f;--accent:#5b9dff;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="opera"]{--bg:#140709;--panel:#1f0d10;--fg:#fbe9ea;--mute:#c49a9d;--line:#3d1a1f;--accent:#ee3b3b;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="neon"]{--bg:#0a0a18;--panel:#14122c;--fg:#ece6ff;--mute:#a99fd6;--line:#2b2650;--accent:#a66bff;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="ocean"]{--bg:#eaf2f8;--panel:#ffffff;--fg:#10283a;--mute:#52718a;--line:#c3d6e5;--accent:#2e7ba6;--bad:#b3261e;--blue:#0b57d0;--ink:24%;color-scheme:light}
+:root[data-theme="sand"]{--bg:#f5ece2;--panel:#fffaf3;--fg:#3a2a1a;--mute:#7d6650;--line:#e0cfba;--accent:#b0692e;--bad:#b3261e;--blue:#0b57d0;--ink:24%;color-scheme:light}
+:root[data-theme="forest"]{--bg:#0f1a14;--panel:#16241c;--fg:#e3f5e8;--mute:#9bbba5;--line:#27402f;--accent:#6fdc8c;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="sunset"]{--bg:#1a0f0c;--panel:#27160f;--fg:#ffeadf;--mute:#c9a090;--line:#44261a;--accent:#f0813f;--bad:#ff8a80;--blue:#8ab4ff;--ink:80%;color-scheme:dark}
+:root[data-theme="rose"]{--bg:#f9eef1;--panel:#fffafb;--fg:#3b1a24;--mute:#85505f;--line:#ebd0d7;--accent:#c2456b;--bad:#b3261e;--blue:#0b57d0;--ink:24%;color-scheme:light}
+:root[data-theme="mint"]{--bg:#ebf6f0;--panel:#fbfffd;--fg:#12301f;--mute:#527a62;--line:#c5e0d1;--accent:#2a9d62;--bad:#b3261e;--blue:#0b57d0;--ink:24%;color-scheme:light}
+#themegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#themegrid button{margin:0;padding:6px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:13px;font-weight:600}#themegrid button[aria-pressed="true"]{border-color:var(--accent)}#themegrid i{display:flex;gap:4px;height:30px;border-radius:6px;padding:5px;margin-bottom:5px;border:1px solid #8886}#themegrid i b{flex:1;border-radius:4px}
+#menu.wide{width:min(340px,calc(100vw - 32px))}
+.sws{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;margin:0;border:1px solid #8886}
+.sw.none{background:var(--bg);color:var(--fg);font-size:13px}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--fg)}
+.c-no #rows tr:not(.tall) td:first-child,.c-no #threadrows tr:not(.tall) td:first-child,.c-no .groups>div>h3{color:var(--c-no)}
+.c-sw #rows tr:not(.tall) td:nth-child(2),.c-sw #totals>div:nth-child(1) tr:not(.tall) td{color:var(--c-sw)}
+.c-sh #rows tr:not(.tall) td:nth-child(3),.c-sh #totals>div:nth-child(2) tr:not(.tall) td{color:var(--c-sh)}
+.c-hd #rows tr:not(.tall) td:nth-child(4),.c-hd #totals>div:nth-child(3) tr:not(.tall) td{color:var(--c-hd)}
+.c-net #netrows tr:not(.tall) td,.c-net #threadrows tr:not(.tall) td:nth-child(n+2){color:var(--c-net)}
+.c-sw #bars>section:nth-child(1) :is(h2,td,strong){color:var(--c-sw)}
+.c-sh #bars>section:nth-child(2) :is(h2,td,strong){color:var(--c-sh)}
+.c-hd #bars>section:nth-child(3) :is(h2,td,strong){color:var(--c-hd)}
+.c-net #cutth>div:not(.tall) .tick{color:var(--c-net)}.c-no #cutth>div:not(.tall) h3{color:var(--c-no)}
+.logo{--lg-a1:color-mix(in srgb,var(--accent) 38%,#000);--lg-a2:color-mix(in srgb,var(--accent) 10%,#000);--lg-l1:color-mix(in srgb,var(--accent) 18%,#fff);--lg-l2:color-mix(in srgb,var(--accent) 62%,#fff);--lg-d1:color-mix(in srgb,var(--accent) 88%,#000);--lg-d2:color-mix(in srgb,var(--accent) 48%,#000);--lg-edge:color-mix(in srgb,var(--accent) 45%,transparent)}
+h1{display:flex;align-items:center;gap:12px;font-size:30px;letter-spacing:-.5px}h1 em{font-style:normal;color:var(--accent)}.logo{width:44px;height:44px;flex:none}
+footer{grid-column:1/-1;text-align:right;color:var(--mute);font:600 13px var(--body);letter-spacing:1px;padding-top:8px}
+#care{max-width:min(360px,90vw)}#care h2{color:var(--bad);margin-bottom:8px}#care p{color:var(--fg);font-size:16px;line-height:1.5}#care button{width:100%}
+#lk{display:none}
+html.locked main{display:none!important}html.locked body{overflow:hidden}
+html.locked #lk{display:flex;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--fg)}
+#lk .box{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center}
+#lk h2{margin:0 0 6px;font-size:1.3rem}#lk p{margin:0 0 14px;color:var(--mute);font-size:.9rem;line-height:1.5}#lk p a{color:var(--accent);font-weight:700;text-decoration:none}
+#lk input{width:100%;font:inherit;font-size:max(16px,1.4rem);text-align:center;letter-spacing:.3em;padding:10px}
+#lk button{width:100%;margin-top:10px;padding:11px;font-size:16px}#lk .err{min-height:1.3em;margin-top:8px;color:var(--bad);font-size:.9rem}
+#lk.shake .box{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){#lk.shake .box{animation:none}}
+#tut{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100% - 24px);overflow:auto;padding:18px;display:none}
+#tut[open]{display:block}
+#tut::backdrop{background:#000a}
+.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.thead h2{margin:0;font-size:22px;line-height:1.25}
+#tclose{margin:0;font-size:20px;line-height:1;padding:7px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+#tdots{display:flex;gap:6px;margin:12px 0}#tdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}#tdots i.on{background:var(--accent)}#tdots i.now{width:26px;border-radius:5px}
+#tbody{font-size:16px;line-height:1.6}#tbody p{color:var(--fg);margin:0 0 12px}#tbody h3{margin:16px 0 6px;font-size:16px;color:var(--accent)}
+#tbody .ex{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+#tbody .ex div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}#tbody .ex span:first-child{color:var(--mute)}#tbody .ex b{text-align:right}
+#tbody .ex .hd{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;display:block;padding-bottom:4px}
+#tbody .tip,#tbody .care{border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+#tbody .tip{background:color-mix(in srgb,var(--accent) 14%,transparent)}#tbody .care{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+#tbody svg{display:block;width:100%;max-width:340px;margin:0 auto 12px;height:auto}
+#tbody ul{margin:0 0 12px;padding-left:20px}#tbody li{margin-bottom:4px}
+#tbody code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:15px}
+.tnav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.tnav button{margin:0;flex:1;padding:12px}#tback{background:var(--bg);color:var(--fg);border:1px solid var(--line)}#tback[hidden]{display:none}
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:none;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+#kp.on{display:block}#kp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px;margin:0 auto}
+#kp button{margin:0;padding:0;height:48px;font-size:22px;font-weight:600;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;touch-action:manipulation}
+#kp button:active{background:color-mix(in srgb,var(--accent) 25%,var(--bg))}
+#kp .fn{font-size:18px}#kp .go{background:var(--accent);color:#fff;border-color:var(--accent);font-size:16px}
+body.kpon{padding-bottom:300px}
+</style>
+<div id="lk" role="dialog" aria-modal="true" aria-label="Enter code">
+  <div class="box">
+    <h2>Smart.CL</h2>
+    <p>You need to purchase this app.<br>Contact this Telegram: <a href="https://t.me/Muzammil377" target="_blank" rel="noopener">@Muzammil377</a></p>
+    <input id="lk-in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6-digit code">
+    <div class="err" id="lk-err" aria-live="polite"></div>
+    <button id="lk-go" type="button">Unlock</button>
+  </div>
+</div>
+<main>
+<header><h1><svg class="logo" viewBox="0 0 40 40" role="img" aria-label="Mesh logo"><defs><linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg-a1)"/><stop offset="1" style="stop-color:var(--lg-a2)"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lg-l1)"/><stop offset="1" style="stop-color:var(--lg-l2)"/></linearGradient><linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lg-d1)"/><stop offset="1" style="stop-color:var(--lg-d2)"/></linearGradient></defs><rect x=".5" y=".5" width="39" height="39" rx="10" fill="url(#pa)" style="stroke:var(--lg-edge)" stroke-width="1"/><polygon points="7.0,10 12.2,15 12.2,34 7.0,29" fill="url(#pl)"/><polygon points="12.2,15 17.4,10 17.4,29 12.2,34" fill="url(#pd)"/><polygon points="17.4,10 22.6,15 22.6,34 17.4,29" fill="url(#pl)"/><polygon points="22.6,15 27.8,10 27.8,29 22.6,34" fill="url(#pd)"/><polygon points="27.8,10 33.0,15 33.0,34 27.8,29" fill="url(#pl)"/></svg><span>Mesh</span></h1><button type="button" id="menubtn" aria-label="Menu">☰</button></header>
+<nav><button type="button" id="nav">Net cutting</button><button type="button" id="planbtn">Section cuts</button><button type="button" id="thbtn">Threads</button></nav>
+<div class="col">
+<section><h2>Sizes (width × height, mm)</h2>
+<textarea id="sizes" inputmode="none" aria-label="Sizes, one per line" placeholder="1220 900&#10;1220x900&#10;1. 1220x900">1220 900</textarea>
+<p>One size per line. For 2 same windows type 1220x900 x2.</p><p id="warn" role="status"></p><p id="err" role="alert"></p></section>
+<section id="rulebox"><h2>Cutting rules</h2><div class="scroll"><table id="rules"><tr><th>Part</th><th>Less (mm)</th><th>Pieces</th></tr></table></div></section>
+</div>
+<div class="col" id="main">
+<section><h2>Each window</h2><div class="scroll"><table id="rows"></table></div></section>
+<section><h2>Total cut list</h2><div class="groups" id="totals"></div></section>
+</div>
+<div class="col" id="net" hidden><section><h2>Net cutting</h2><div class="scroll"><table id="netrows"></table></div>
+<p>Net width = full width ÷ 25.4</p><button type="button" id="netcopy">Copy</button></section></div>
+<div class="col" id="threads" hidden><section><h2>Threads</h2><div class="scroll"><table id="threadrows"></table></div>
+<p>(Height − 34 − 100) divided into equal parts of 230 to 320. Red rows do not fit 230 to 320, so they are divided by 3. 2 parts is never used.</p><button type="button" id="threadcopy">Copy</button></section>
+<section><h2>Cut together</h2><label>Allowed difference (mm)<input type="number" min="0" id="tol" value="20"></label>
+<p>Each net gets one partner with the same parts. Same thread number only (1 with 1, 2 with 2).</p><div class="scroll"><table id="pairs"></table></div><button type="button" id="paircopy">Copy</button></section>
+<section><h2>Cutting threads</h2><p>No. 1 = height + width + 150. Each next number is minus one part (whole mm). The last one is left out.</p><p id="done" role="status"></p><div class="groups" id="cutth"></div><button type="button" id="cutcopy">Copy</button> <button type="button" id="untick">Clear all ticks</button></section></div>
+<div class="col" id="plan" hidden>
+<section><h2>Section cutting planner</h2><label>Blade cut (mm)<input type="number" min="0" id="kerf" value="3"></label></section>
+<div class="col" id="bars"></div>
+</div>
+<footer>Credit -Muzammil</footer>
+</main>
+<div id="kp" aria-label="Number keypad" hidden><div class="g">
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="fn" data-k="bs" aria-label="Delete">⌫</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="x" aria-label="Times">×</button>
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="fn" data-k="nl" aria-label="New line">⏎</button>
+<button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="fn" data-k=" " aria-label="Space">space</button><button type="button" class="go" data-k="done">Done</button>
+</div></div>
+<dialog id="menu" aria-label="Menu">
+<div id="mhome"><button type="button" class="item" data-open="size"><span aria-hidden="true">🔠</span> Text size</button><button type="button" class="item" data-open="presets"><span aria-hidden="true">💾</span> Presets</button><button type="button" class="item" data-open="history"><span aria-hidden="true">🕘</span> History</button><button type="button" class="item" data-open="colors"><span aria-hidden="true">🎨</span> Colors</button><button type="button" class="item" data-open="theme"><span aria-hidden="true">🎭</span> Theme</button><button type="button" class="item" data-open="tutorial"><span aria-hidden="true">🎓</span> Tutorial</button><button type="button" class="item" id="ac">AC</button></div>
+<div id="msub" hidden><button type="button" class="item" id="mback">‹ Back</button>
+<div data-panel="size"><h3>Text size: <span id="zval"></span></h3><input type="range" id="zoom" min="80" max="160" step="5" value="100" aria-label="Text size"></div>
+<div data-panel="presets"><h3>Save current settings</h3><input id="pname" maxlength="30" placeholder="Preset name" aria-label="Preset name"><button type="button" class="item" id="psave">Save preset</button><h3>My presets</h3><ul class="list" id="plist"></ul><button type="button" class="item" id="preset">Default settings</button></div>
+<div data-panel="history"><p>Your sizes are saved here by themselves when you tap AC (all clear).</p><ul class="list" id="hist"></ul><button type="button" class="item" id="hclear">Clear history</button></div>
+<div data-panel="colors"><div id="colorgrid"></div><button type="button" class="item" id="colreset">Reset all colors</button></div>
+<div data-panel="theme"><div id="themegrid"></div></div>
+</div><p id="mnote" role="status"></p>
+</dialog>
+<dialog id="tut" aria-labelledby="tuth"><div class="thead"><h2 id="tuth"></h2><button type="button" id="tclose" aria-label="Close tutorial">×</button></div><div id="tdots" aria-hidden="true"></div><div id="tbody"></div><div class="tnav"><button type="button" id="tback">Back</button><button type="button" id="tnext">Next</button></div></dialog>
+<dialog id="care" aria-labelledby="careh"><h2 id="careh">Use carefully</h2><p>Please recheck every result yourself after you set all the sizes. Do this before you cut or buy anything.</p><button type="button" id="careok">I understand</button></dialog>
+<dialog id="ask" aria-labelledby="asktext"><p id="asktext"></p><div class="add"><button type="button" id="yes">Yes</button><button type="button" id="no">No</button></div></dialog>
+<script>
+const PARTS=[['SWidth','w',46,2],['SHeight','h',26,2],['Handle','h',100,1],['Net height','h',34,1]];
+const $=id=>document.getElementById(id);
+const r=n=>Math.round(n*10)/10;
+function parse(line){
+  const s=line.trim().replace(/^(\d{1,3}\)\s*|\d{1,3}\.(\s+|(?=\d{3,}\s*[xX×* ,])))/,'');
+  const t=s.replace(/^(\d),(\d{3})(?=\s*[xX×*])/,'$1$2').replace(/(\d)\s*mm/gi,'$1');
+  const m=t.match(/^(\d+(?:\.\d+)?)(?:\s*[xX×*,-]\s*|\s+)(\d+(?:\.\d+)?)(?:\s*[xX×*=]\s*(\d+))?$/);
+  if(!m)return null;
+  const q=m[3]===undefined?1:+m[3];
+  return q>=1&&q<=100?{w:+m[1],h:+m[2],q}:null;
+}
+let saved={};try{saved=JSON.parse(localStorage.getItem('mesh'))||{}}catch(e){}
+PARTS.forEach((p,i)=>{
+  const old=(saved.rules||[])[i],v=old?[old[0],saved.ver===2?old[1]:p[3]]:[p[2],p[3]];
+  $('rules').insertAdjacentHTML('beforeend',`<tr><td>${p[0]}</td><td><input type="number" min="0" id="d${i}" value="${v[0]===''?'':+v[0]}" aria-label="${p[0]} deduction"></td><td><input type="number" min="1" step="1" id="q${i}" value="${+v[1]}" aria-label="${p[0]} pieces"></td></tr>`);
+});
+if(typeof saved.sizes==='string')$('sizes').value=saved.sizes;
+function split(v){
+  const n=Math.max(1,Math.ceil(v/320-1e-9));
+  if(v>0&&n!==2&&v/n>=230-1e-9)return {n,gap:v/n};
+  return null;
+}
+let threadText='',cutText='',pairText='';
+try{const t=localStorage.getItem('meshTol');if(t!==null)$('tol').value=t}catch(e){}
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('meshTicks'))||{}}catch(e){}
+const saveTicks=()=>{try{localStorage.setItem('meshTicks',JSON.stringify(ticks))}catch(e){}};
+const tall=x=>x.w<800&&x.h>1200?'tall':'';
+let texts=[],netText='',planText=[];
+function plan(list,stocks,kerf,have){
+  const own=stocks.filter(v=>have[v]>0).map(v=>[v,Math.floor(have[v])]),left=list.map(x=>[...x]),mine=[];
+  const sc=[...stocks,kerf,...list.map(x=>x[0])].every(Number.isInteger)?1:10,W=v=>Math.round((v+kerf)*sc);
+  while(own.some(o=>o[1])&&left.some(x=>x[1])){
+    let best;
+    own.forEach(o=>{if(!o[1])return;
+      const cap=W(o[0]),from=new Int32Array(cap+1).fill(-2),used=new Int32Array(cap+1);from[0]=-1;
+      left.forEach(([len,q],i)=>{const w=W(len);used.fill(0);for(let c=w;c<=cap;c++)if(from[c]===-2&&from[c-w]!==-2&&used[c-w]<q){from[c]=i;used[c]=used[c-w]+1}});
+      let c=cap;while(from[c]===-2)c--;
+      const cuts=[];while(c>0){const i=from[c];cuts.push(left[i][0]);c-=W(left[i][0])}
+      const u=cuts.reduce((a,b)=>a+b,0)/o[0];
+      if(u>0&&(!best||u>best.u+1e-9))best={u,o,cuts}});
+    if(!best)break;
+    best.o[1]--;best.cuts.sort((a,b)=>b-a);
+    best.cuts.forEach(len=>left.find(x=>x[0]===len)[1]--);
+    mine.push({stock:best.o[0],cuts:best.cuts,from:'Have'});
+  }
+  const rest=pack(left.filter(x=>x[1]),stocks,kerf);
+  return {bars:[...mine,...rest.bars.map(b=>({...b,from:'Buy'}))],long:rest.long};
+}
+// start from plan(), then repeatedly take a few bars apart and pack them again
+const memo=new Map();
+function strongPlan(list,stocks,kerf,have){
+  const key=JSON.stringify([list,stocks,kerf,have]);
+  if(memo.has(key))return memo.get(key);
+  const base=plan(list,stocks,kerf,have);
+  if(!base.bars.length)return base;
+  let seed=12345;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+  const need=c=>c.reduce((a,b)=>a+b,0)+kerf*(c.length-1),fits=(c,size)=>need(c)<=size+1e-6;
+  const asc=[...stocks].sort((a,b)=>a-b);
+  // own bars first, then the shortest bar to buy
+  function assign(bins){
+    const own={};asc.forEach(v=>own[v]=Math.max(0,Math.floor(+have[v]||0)));
+    return bins.map(c=>[need(c),c]).sort((a,b)=>b[0]-a[0]).map(([,c])=>{
+      const mine=asc.find(v=>own[v]>0&&fits(c,v));
+      if(mine!==undefined){own[mine]--;return {stock:mine,cuts:c,from:'Have'}}
+      return {stock:asc.find(v=>fits(c,v)),cuts:c,from:'Buy'};
+    });
+  }
+  // lower is better: bought length, total length, bars, then one long offcut over many short ones
+  function score(bars){
+    let buy=0,total=0,off=0;
+    bars.forEach(b=>{total+=b.stock;if(b.from==='Buy')buy+=b.stock;off+=(b.stock-need(b.cuts))**2});
+    return [buy,total,bars.length,-off];
+  }
+  const better=(a,b)=>{for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>1e-6)return a[i]<b[i];return false};
+  let best=base.bars,bestScore=score(best);
+  const pieces=best.reduce((t,b)=>t+b.cuts.length,0),tries=Math.max(300,Math.min(6000,Math.round(600000/pieces)));
+  for(let n=0;n<tries;n++){
+    const bins=best.map(b=>[...b.cuts]),loose=[];
+    for(let k=2+Math.floor(rnd()*4);k>0&&bins.length;k--)loose.push(...bins.splice(Math.floor(rnd()*bins.length),1)[0]);
+    if(rnd()<0.5)loose.sort((a,b)=>b-a);else for(let i=loose.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[loose[i],loose[j]]=[loose[j],loose[i]]}
+    const caps=bins.map(c=>asc.find(v=>fits(c,v)));
+    loose.forEach(len=>{
+      let at=-1,gap=Infinity;
+      bins.forEach((c,i)=>{const g=caps[i]-need(c)-kerf-len;if(g>=-1e-6&&g<gap){gap=g;at=i}});
+      if(at>=0)bins[at].push(len);
+      else{const ok=asc.filter(v=>v>=len);bins.push([len]);caps.push(ok[Math.floor(rnd()*ok.length)])}
+    });
+    const bars=assign(bins),sc=score(bars);
+    if(better(sc,bestScore)){best=bars;bestScore=sc}
+  }
+  best.forEach(b=>b.cuts.sort((a,b)=>b-a));
+  const out={bars:best,long:base.long};
+  if(memo.size>30)memo.clear();
+  memo.set(key,out);
+  return out;
+}
+function pack(list,stocks,kerf){
+  const max=Math.max(0,...stocks),long=[],items=[];
+  list.forEach(([len,q])=>{if(len>max){for(let k=0;k<q;k++)long.push(len)}else items.push([len,q])});
+  if(!items.length)return {bars:[],long};
+  const sc=[...stocks,kerf,...items.map(x=>x[0])].every(Number.isInteger)?1:10;
+  const W=v=>Math.round((v+kerf)*sc);
+  // fullest set of pieces that fits one bar
+  function table(left){
+    const cap=W(max),from=new Int32Array(cap+1).fill(-2),used=new Int32Array(cap+1);from[0]=-1;
+    left.forEach(([len,q],i)=>{const w=W(len);used.fill(0);
+      for(let c=w;c<=cap;c++)if(from[c]===-2&&from[c-w]!==-2&&used[c-w]<q){from[c]=i;used[c]=used[c-w]+1}});
+    return stock=>{
+    let c=W(stock);while(from[c]===-2)c--;
+    const take=left.map(()=>0);while(c>0){const i=from[c];take[i]++;c-=W(left[i][0])}
+    return take;
+    };
+  }
+  const bar=(stock,cuts)=>({stock,cuts});
+  const plans=[];
+  // plan A: keep choosing the bar size that is used best
+  const left=items.map(x=>[...x]),A=[];
+  while(left.some(x=>x[1])){
+    let best;const fill=table(left);
+    stocks.forEach(stock=>{const take=fill(stock),u=take.reduce((t,n,i)=>t+n*left[i][0],0)/stock;if(u>0&&(!best||u>best.u+1e-9))best={u,stock,take}});
+    const times=Math.min(...best.take.map((n,i)=>n?Math.floor(left[i][1]/n):Infinity));
+    const cuts=best.take.flatMap((n,i)=>Array(n).fill(left[i][0]));
+    for(let k=0;k<times;k++)A.push(bar(best.stock,cuts));
+    best.take.forEach((n,i)=>left[i][1]-=n*times);
+  }
+  plans.push(A);
+  // other plans: longest piece first on one size, then move each bar to the shortest size that holds it
+  const all=items.flatMap(([len,q])=>Array(q).fill(len)).sort((a,b)=>b-a),sizes=[...stocks].sort((a,b)=>a-b);
+  const need=cuts=>cuts.reduce((t,c)=>t+W(c),0);
+  sizes.forEach(size=>{
+    if(all[0]>size)return;
+    const bins=[];
+    all.forEach(len=>{const b=bins.find(b=>need(b)+W(len)<=W(size));b?b.push(len):bins.push([len])});
+    plans.push(bins.map(c=>bar(sizes.find(x=>need(c)<=W(x)),c)));
+  });
+  const total=pl=>pl.reduce((t,b)=>t+b.stock,0);
+  plans.sort((a,b)=>total(a)-total(b)||a.length-b.length);
+  return {bars:plans[0],long};
+}
+const st=(saved.plan||{});
+if(st.kerf!==undefined)$('kerf').value=st.kerf;
+const have=[0,1,2].map(i=>({...((st.have||[])[i]||{})}));
+const stocks=[0,1,2].map(i=>{const v=(st.bars||[])[i]||st.stocks||[4880,4575,3660];return v.map(Number).filter(x=>x>0)});
+function chips(){
+  $('bars').innerHTML=PARTS.slice(0,3).map((p,i)=>`<section><h2>${p[0]}</h2><p>Your bar sizes (mm) and pieces you have. Leave pieces empty to buy.</p>
+<div class="own">${stocks[i].map(v=>{const h=have[i][v];return `<div class="bar"><label>${v} pieces<input type="number" min="0" step="1" id="own${i}_${v}" data-own="${i}" data-size="${v}" value="${h===undefined||h===''?'':+h||0}"></label><button type="button" data-remove="${i}" data-size="${v}" aria-label="Remove ${v} from ${p[0]}">×</button></div>`}).join('')||'<span class="bad">Add a bar size.</span>'}</div>
+<div class="add"><input type="number" min="1" id="new${i}" data-new="${i}" placeholder="New bar size" aria-label="New ${p[0]} bar size"><button type="button" data-add="${i}">Add bar size</button></div>
+<div id="res${i}"></div><button type="button" data-plan="${i}" aria-label="Copy ${p[0]} plan">Copy</button></section>`).join('')}
+chips();
+function calc(){
+  const rules=PARTS.map((p,i)=>{const d=$('d'+i).value;return [d===''?'':+d,Math.max(1,Math.round(+$('q'+i).value)||1)]});
+  const badRules=PARTS.filter((p,i)=>rules[i][0]===''||rules[i][0]<0||!(+$('q'+i).value>=1)).map(p=>p[0]);
+  const wins=[],errs=[],tot=PARTS.map(()=>new Map());
+  if(badRules.length)errs.push(`Cutting rules are empty or wrong for: ${badRules.join(', ')}. No sizes are shown until you fix them.`);
+  let no=0;
+  (badRules.length?[]:$('sizes').value.split('\n')).forEach((line,n)=>{
+    if(!line.trim())return;
+    const s=parse(line);
+    if(!s){no++;errs.push(`Line ${n+1}: can't read "${line.trim()}". Type it like 1220x900.`);return}
+    const cuts=PARTS.map((p,i)=>r(s[p[1]]-rules[i][0]));
+    if(cuts.some(c=>c<=0)){no+=s.q;errs.push(`Line ${n+1}: size is too small for the cutting rules.`);return}
+    cuts.forEach((c,i)=>tot[i].set(c,(tot[i].get(c)||0)+rules[i][1]*s.q));
+    for(let c=0;c<s.q;c++)wins.push({w:s.w,h:s.h,cuts,no:++no});
+  });
+  const blue=PARTS.map((p,i)=>new Set(wins.filter(x=>tall(x)).map(x=>x.cuts[i])));
+  $('err').textContent=errs.join('\n');
+  const small=wins.filter(x=>x.w<300||x.h<300).map(x=>x.no);
+  $('warn').textContent=small.length?`Check size: window ${small.join(', ')} is under 300 mm.`:'';
+  $('warn').className=small.length?'bad':'';
+  $('rows').innerHTML='<tr><th>No. and size</th>'+PARTS.slice(0,3).map(p=>`<th>${p[0]}</th>`).join('')+'</tr>'+(wins.map((x,n)=>`<tr class="${tall(x)}"><td>${x.no}. ${x.w} × ${x.h}</td>${x.cuts.slice(0,3).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4">Type a size to see the cuts.</td></tr>');
+  const sorted=tot.map(m=>[...m].sort((a,b)=>b[0]-a[0]));
+  $('totals').innerHTML=PARTS.slice(0,3).map((p,i)=>`<div><h3>${p[0]}</h3><table><tr><th>Size</th><th>Pcs</th></tr>${sorted[i].map(([c,q])=>`<tr class="${blue[i].has(c)?'tall':''}"><td>${c}</td><td>${q}</td></tr>`).join('')}</table><button type="button" data-part="${i}" aria-label="Copy ${p[0]}">Copy</button></div>`).join('');
+  texts=PARTS.map((p,i)=>p[0]+'\n'+sorted[i].map(([c,q])=>`${c} ${q}`).join('\n'));
+  const nets=new Map();
+  wins.forEach(x=>{const k=x.cuts[3]+' '+Math.round(x.w/25.4*100)/100;nets.set(k,(nets.get(k)||0)+rules[3][1])});
+  const list=[...nets].map(([k,q])=>[...k.split(' '),q]);
+  $('netrows').innerHTML='<tr><th>Net height</th><th>Net width</th><th>Pcs</th></tr>'+(list.map(a=>`<tr class="${wins.some(x=>tall(x)&&x.cuts[3]==a[0]&&Math.round(x.w/25.4*100)/100==a[1])?'tall':''}">${a.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="3">Type a size to see the net.</td></tr>');
+  netText='Net\n'+list.map(a=>a.join(' ')).join('\n');
+  if(!$('plan').hidden)PARTS.slice(0,3).forEach((p,i)=>{
+    const kerf=Math.max(0,+$('kerf').value||0);
+    const {bars,long}=strongPlan(sorted[i],stocks[i],kerf,have[i]);
+    const same=new Map();
+    bars.forEach(b=>{const cuts=b.cuts.join(' + '),k=b.from+b.stock+'|'+cuts;const g=same.get(k)||{from:b.from,stock:b.stock,cuts,n:0,left:r(b.stock-b.cuts.reduce((t,c)=>t+c,0)-kerf*(b.cuts.length-1))};g.n++;same.set(k,g)});
+    const groups=[...same.values()].sort((a,b)=>b.from.localeCompare(a.from)||b.stock-a.stock);
+    const count=from=>stocks[i].map(v=>[v,bars.filter(b=>b.from===from&&b.stock===v).length]).filter(x=>x[1]);
+    const say=from=>count(from).map(([v,n])=>`${v} × ${n}`).join(', ')||'none';
+    planText[i]=p[0]+['Have','Buy'].flatMap(f=>count(f).map(([v])=>`\n${f==='Buy'?'Buy':'Bar'} ${v}\n`+groups.filter(g=>g.from===f&&g.stock===v).map(g=>`${g.cuts.replaceAll(' ','')} ${g.n}`).join('\n'))).join('');
+    const total=bars.reduce((t,b)=>t+b.stock,0),used=bars.reduce((t,b)=>t+b.cuts.reduce((a,c)=>a+c,0),0);
+    const picture=g=>`<div class="strip" aria-hidden="true">${g.cuts.split(' + ').map(c=>`<i style="width:${c/g.stock*100}%"></i>`).join('')}</div>`;
+    $('res'+i).innerHTML=(total?`<p>Bars: ${bars.length}. Used ${r(used/total*100)}%, waste ${r(100-used/total*100)}%.</p>`:'')+`<p>Use your bars: ${say('Have')}</p><p><strong>Buy: ${say('Buy')}</strong></p>`+
+      (long.length?`<p class="bad">Longer than every bar, not planned: ${long.join(', ')}</p>`:'')+
+      `<div class="scroll"><table><tr><th>Bar</th><th>Cut from one bar</th><th>Qty</th><th>Left</th></tr>${groups.map(g=>`<tr><td>${g.stock}<br><small>${g.from}</small></td><td class="cuts">${g.cuts}${picture(g)}</td><td>${g.n}</td><td>${g.left}</td></tr>`).join('')}</table></div>`;
+  });
+  const fix=v=>Math.round(v*10)/10;
+  const th=wins.map((x,i)=>{
+    const net=x.cuts[3],v=r(net-100),ok=split(v);
+    const found=ok||(v>0?{n:3,gap:v/3}:null),use=found&&{n:found.n,gap:Math.round(found.gap)};
+    return {tall:tall(x),no:x.no,size:`${x.w} × ${x.h}`,net,v,ok,use};
+  });
+  $('threadrows').innerHTML='<tr><th>No. and size</th><th>Net height</th><th>Less 100</th><th>Parts</th><th>Each</th></tr>'+(th.map(t=>`<tr class="${t.ok?'':'no'} ${t.tall}"><td>${t.no}. ${t.size}</td><td>${t.net}</td><td>${t.v}</td>`+(t.use?`<td>${t.use.n}</td><td><strong>${fix(t.use.gap)}</strong></td>`:'<td colspan="2">Too small</td>')+'</tr>').join('')||'<tr><td colspan="5">Type a size to see the threads.</td></tr>');
+  threadText='Threads\n'+th.map(t=>t.use?`${t.net} ${fix(t.use.gap)} ${t.use.n}`:`${t.net} TOO SMALL`).join('\n');
+  const seen={};
+  const cuts=th.flatMap((t,i)=>Array.from({length:rules[3][1]},(_,c)=>({t,i,copy:rules[3][1]>1?c+1:0}))).map(({t,i,copy})=>{
+    const id=seen[t.size]=(seen[t.size]||0)+1,x=wins[i],first=r(x.w+x.h+150),part=t.use?Math.round(t.use.gap):0;
+    return {t,id,name:copy?`${t.no}-${copy}`:`${t.no}`,list:t.use?Array.from({length:Math.max(1,t.use.n-1)},(_,k)=>r(first-k*part)):[]};
+  });
+  let all=0,done=0;
+  $('cutth').innerHTML=cuts.map(c=>{
+    let mine=0;
+    const rows=c.list.map((v,k)=>{const key=[c.t.size,c.id,k,v].join('|'),on=!!ticks[key];all++;if(on){done++;mine++}
+      return `<label class="tick${on?' on':''}"><input type="checkbox" id="t${c.name}_${k}" data-tick="${key}"${on?' checked':''}><span>${k+1}. ${v}</span></label>`}).join('');
+    const full=c.list.length&&mine===c.list.length;
+    return `<div class="${c.t.tall}"><h3>${c.name}. ${c.t.size}${full?' ✓ Done':''}</h3>${rows||'<p>Too small</p>'}</div>`;
+  }).join('')||'<p>Type a size to see the threads.</p>';
+  $('done').textContent=all?`Cut ${done} of ${all}. ${all-done} left.`:'';
+  cutText=cuts.map(c=>`${c.t.size}\n`+(c.list.map((v,k)=>`${k+1}. ${v}`).join('\n')||'TOO SMALL')).join('\n\n');
+  const tol=Math.max(0,+$('tol').value||0),pairs=[];
+  try{localStorage.setItem('meshTol',$('tol').value)}catch(e){}
+  const options=[],used=new Set();
+  cuts.forEach((a,i)=>cuts.forEach((b,j)=>{
+    if(j<=i||!a.list.length||!b.list.length||a.t.use.n!==b.t.use.n)return;
+    const m=[];a.list.forEach((v,k)=>{const d=r(Math.abs(v-b.list[k]));if(d<=tol)m.push({k:k+1,x:{no:a.name,v},y:{no:b.name,v:b.list[k]},d,parts:a.t.use.n})});
+    if(m.length)options.push({i,j,m,sum:m.reduce((t,q)=>t+q.d,0)});
+  }));
+  options.sort((a,b)=>b.m.length-a.m.length||a.sum-b.sum||a.i-b.i||a.j-b.j);
+  options.forEach(o=>{if(used.has(o.i)||used.has(o.j))return;used.add(o.i);used.add(o.j);pairs.push(...o.m)});
+  $('pairs').innerHTML='<tr><th>Parts</th><th>Thread</th><th>Net: size</th><th>Net: size</th><th>Diff</th></tr>'+(pairs.map(q=>`<tr><td>${q.parts}</td><td>No. ${q.k}</td><td>Net ${q.x.no}: ${q.x.v}</td><td>Net ${q.y.no}: ${q.y.v}</td><td>${q.d}</td></tr>`).join('')||'<tr><td colspan="5">No threads to cut together.</td></tr>');
+  pairText='Cut together\n'+pairs.map(q=>`${q.parts} parts, thread ${q.k}: Net ${q.x.no} ${q.x.v} + Net ${q.y.no} ${q.y.v}`).join('\n');
+  try{localStorage.setItem('mesh',JSON.stringify({ver:2,sizes:$('sizes').value,rules,plan:{bars:stocks,have,kerf:$('kerf').value}}))}catch(e){}
+}
+let wait=0;
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.tick!==undefined){if(e.target.checked)ticks[d.tick]=1;else delete ticks[d.tick];saveTicks();const id=e.target.id;calc();$(id).focus({preventScroll:true});return}if(d.own!==undefined)have[d.own][d.size]=e.target.value;clearTimeout(wait);if(view==='plan')wait=setTimeout(calc,500);else calc()});
+$('totals').onclick=async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(texts[b.dataset.part]);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+calc();
+let view='main';
+function show(v){
+  view=v;
+  ['main','net','plan','threads'].forEach(id=>$(id).hidden=id!==v);
+  $('rulebox').hidden=v!=='main';
+  $('nav').textContent=v==='net'?'Back to sections':'Net cutting';
+  if(v==='plan')calc();
+  $('thbtn').textContent=v==='threads'?'Back to sections':'Threads';
+  $('planbtn').textContent=v==='plan'?'Back to sections':'Section cuts';
+  scrollTo(0,0);if(v!=='main'&&innerWidth<=720)$(v).scrollIntoView();
+}
+$('nav').onclick=()=>show(view==='net'?'main':'net');
+$('planbtn').onclick=()=>show(view==='plan'?'main':'plan');
+function addBar(i){
+  const v=+$('new'+i).value;if(!(v>0&&v<=20000))return;
+  if(!stocks[i].includes(v))stocks[i].push(v);
+  stocks[i].sort((a,b)=>b-a);chips();calc();
+}
+$('bars').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.new!==undefined)addBar(+e.target.dataset.new)});
+$('bars').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+const d=b.dataset;
+if(d.add!==undefined)return addBar(+d.add);
+if(d.remove!==undefined){const i=+d.remove;stocks[i]=stocks[i].filter(v=>v!==+d.size);delete have[i][d.size];chips();calc();return}
+try{await navigator.clipboard.writeText(planText[b.dataset.plan]);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+$('thbtn').onclick=()=>show(view==='threads'?'main':'threads');
+$('threadcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(threadText);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+$('cutcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(cutText);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+let sure=0;
+$('untick').onclick=e=>{const b=e.target;if(!sure){b.textContent='Tap again to clear';sure=setTimeout(()=>{sure=0;b.textContent='Clear all ticks'},3000);return}clearTimeout(sure);sure=0;b.textContent='Clear all ticks';ticks={};saveTicks();calc()};
+$('paircopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(pairText);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+$('netcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(netText);b.textContent='Copied'}catch(x){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy',1500)};
+
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let history_=read('meshHistory',[]);
+if(!Array.isArray(history_))history_=[];
+function ask(text,done){
+  $('asktext').textContent=text;
+  $('yes').onclick=()=>{$('ask').close();done()};
+  $('no').onclick=()=>$('ask').close();
+  $('ask').showModal();
+}
+function drawHistory(){
+  $('hist').textContent='';
+  history_.forEach(h=>{
+    const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='item';
+    const lines=h.sizes.split('\n').filter(x=>x.trim());
+    b.textContent=`${h.at} · ${lines.length} line${lines.length===1?'':'s'} · ${lines[0]}`;
+    b.onclick=()=>ask('Open this old job? It replaces the sizes on screen.',()=>{$('sizes').value=h.sizes;calc();$('menu').close()});
+    li.append(b);$('hist').append(li);
+  });
+  if(!history_.length)$('hist').innerHTML='<li><p>No saved jobs yet. They appear here when you tap AC.</p></li>';
+}
+// save the sizes on screen, newest first, without repeating the same job
+function keep(){
+  const sizes=$('sizes').value.trim();if(!sizes)return false;
+  history_=[{at:new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),sizes},...history_.filter(h=>h.sizes!==sizes)].slice(0,30);
+  write('meshHistory',history_);drawHistory();return true;
+}
+const note=t=>{$('mnote').textContent=t};
+function panel(name){
+  $('menu').classList.toggle('wide',name==='colors');
+  $('mhome').hidden=!!name;$('msub').hidden=!name;
+  document.querySelectorAll('[data-panel]').forEach(d=>d.hidden=d.dataset.panel!==name);
+  note('');
+}
+$('mhome').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;if(b.dataset.open==='tutorial'){$('menu').close();openTut();return}panel(b.dataset.open)});
+$('mback').onclick=()=>panel('');
+let presets=read('meshPresets',[]);if(!Array.isArray(presets))presets=[];
+const settings=()=>({rules:PARTS.map((p,i)=>[$('d'+i).value,$('q'+i).value]),bars:stocks.map(a=>[...a]),kerf:$('kerf').value,tol:$('tol').value});
+function use(v){
+  v.rules.forEach((x,i)=>{$('d'+i).value=x[0];$('q'+i).value=x[1]});
+  v.bars.forEach((a,i)=>stocks[i]=[...a]);
+  $('kerf').value=v.kerf;$('tol').value=v.tol;chips();calc();
+}
+function drawPresets(){
+  $('plist').textContent='';
+  presets.forEach((q,n)=>{
+    const li=document.createElement('li'),a=document.createElement('button'),x=document.createElement('button');
+    a.type=x.type='button';a.className=x.className='item';a.textContent=q.name;x.textContent='×';x.setAttribute('aria-label','Delete '+q.name);
+    a.onclick=()=>ask(`Use preset "${q.name}"? It replaces your cutting rules, bar sizes, blade cut and allowed difference.`,()=>{use(q.v);note('Preset loaded.')});
+    x.onclick=()=>ask(`Delete preset "${q.name}"?`,()=>{presets.splice(n,1);write('meshPresets',presets);drawPresets()});
+    li.append(a,x);$('plist').append(li);
+  });
+  if(!presets.length)$('plist').innerHTML='<li><p>No presets yet.</p></li>';
+}
+$('psave').onclick=()=>{
+  const name=$('pname').value.trim();if(!name)return note('Type a preset name first.');
+  const add=()=>{presets=[...presets.filter(q=>q.name!==name),{name,v:settings()}];write('meshPresets',presets);drawPresets();$('pname').value='';note('Preset saved.')};
+  presets.some(q=>q.name===name)?ask(`Replace preset "${name}"?`,add):add();
+};
+$('pname').addEventListener('input',e=>e.stopPropagation());
+const THEMES=[["light", "Light", "#eef1f2", "#ffffff", "#0b6e79"], ["dark", "Dark", "#10181b", "#182428", "#55c2cd"], ["amoled", "Super AMOLED", "#000000", "#0a0a0a", "#3ddc97"], ["midnight", "Midnight", "#0b1020", "#131a30", "#5b9dff"], ["opera", "Opera Red", "#140709", "#1f0d10", "#ee3b3b"], ["neon", "Neon", "#0a0a18", "#14122c", "#a66bff"], ["ocean", "Ocean", "#eaf2f8", "#ffffff", "#2e7ba6"], ["sand", "Sand", "#f5ece2", "#fffaf3", "#b0692e"], ["forest", "Forest", "#0f1a14", "#16241c", "#6fdc8c"], ["sunset", "Sunset", "#1a0f0c", "#27160f", "#f0813f"], ["rose", "Rose", "#f9eef1", "#fffafb", "#c2456b"], ["mint", "Mint", "#ebf6f0", "#fbfffd", "#2a9d62"]];
+const hostTheme=document.documentElement.getAttribute('data-theme');
+function setTheme(t){
+  const v=THEMES.some(x=>x[0]===t)?t:'';
+  const use=v||hostTheme;
+  use?document.documentElement.setAttribute('data-theme',use):document.documentElement.removeAttribute('data-theme');
+  $('themegrid').innerHTML=[['','Auto','#eef1f2','#10181b','#0b6e79'],...THEMES].map(([id,name,bg,pa,ac])=>`<button type="button" data-theme-set="${id}" aria-pressed="${id===v}"><i style="background:${id?bg:'linear-gradient(135deg,#eef1f2 50%,#10181b 50%)'}"><b style="background:${id?pa:'#8888'}"></b><b style="background:${ac}"></b></i>${name}${id===v?' ✓':''}</button>`).join('');
+}
+setTheme(String(read('meshTheme','')));
+$('themegrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;write('meshTheme',b.dataset.themeSet);setTheme(b.dataset.themeSet)};
+$('menubtn').onclick=()=>{panel('');drawHistory();drawPresets();$('menu').showModal()};
+// a tap outside the drop-down closes it
+$('menu').addEventListener('click',e=>{const b=$('menu').getBoundingClientRect();if(e.target===$('menu')&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))$('menu').close()});
+$('hclear').onclick=()=>ask('Clear all history? This cannot be undone.',()=>{history_=[];write('meshHistory',history_);drawHistory()});
+$('ac').onclick=()=>ask('All clear? Sizes, ticks and bar piece counts will be removed. The sizes are saved to history first.',()=>{
+  keep();$('sizes').value='';$('menu').close();ticks={};saveTicks();have.forEach((h,i)=>have[i]={});chips();calc();note('All cleared.')});
+const look=read('meshLook',{});
+const COLS=[['no','No. and size'],['sw','SWidth'],['sh','SHeight'],['hd','Handle'],['net','Net'],['hl','Highlight']];
+const PAL=['#4f7fe8','#4a9be0','#46b3d6','#4db6a8','#5cc470','#98cc44','#e3b93c','#e8a23a','#ea7d36','#de4f4a','#e5465f','#d9529a','#a255e8','#6266e4','#9a6320','#9aa0ad','#ffffff','#000000'];
+let colors=read('meshColors',{});if(!colors||typeof colors!=='object'||Array.isArray(colors))colors={};
+function applyLook(){
+  const z=+$('zoom').value,root=document.documentElement;
+  document.querySelector('main').style.zoom=z/100;$('zval').textContent=z+'%';
+  write('meshLook',{z});
+}
+function applyColors(){
+  const root=document.documentElement;
+  COLS.forEach(([k])=>{
+    const c=PAL.includes(colors[k])?colors[k]:'';
+    root.classList.toggle('c-'+k,!!c&&k!=='hl');
+    if(k==='hl')c?root.style.setProperty('--blue',c):root.style.removeProperty('--blue');
+    else c?root.style.setProperty('--c-'+k,c):root.style.removeProperty('--c-'+k);
+  });
+  $('colorgrid').innerHTML=COLS.map(([k,name])=>`<h3>${name}</h3><div class="sws"><button type="button" class="sw none" data-col="${k}" data-c="" aria-label="${name}: normal color" aria-pressed="${!colors[k]}">A</button>${PAL.map(c=>`<button type="button" class="sw" style="background:${c}" data-col="${k}" data-c="${c}" aria-label="${name}: ${c}" aria-pressed="${colors[k]===c}"></button>`).join('')}</div>`).join('');
+  write('meshColors',colors);
+}
+$('colorgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)colors[b.dataset.col]=b.dataset.c;else delete colors[b.dataset.col];applyColors()};
+$('colreset').onclick=()=>ask('Reset all colors to normal?',()=>{colors={};applyColors()});
+$('zoom').value=look.z??100;
+$('zoom').addEventListener('input',e=>{e.stopPropagation();applyLook()});
+applyLook();applyColors();
+$('preset').onclick=()=>ask('Go back to default settings? Cutting rules, bar sizes, blade cut, allowed difference, text size and colors will reset. Your sizes and history stay.',()=>{
+  PARTS.forEach((p,i)=>{$('d'+i).value=p[2];$('q'+i).value=p[3]});
+  [0,1,2].forEach(i=>{stocks[i]=[4880,4575,3660];have[i]={}});
+  $('kerf').value=3;$('tol').value=20;$('zoom').value=100;colors={};
+  applyLook();applyColors();chips();calc();note('Default settings restored.')});
+$('careok').onclick=()=>$('care').close();
+
+const STEPS=[
+['Welcome',`<p>Smart.CL works out the <b>cutting sizes</b> for pleated mesh windows. You type the size of each window. The app tells you what to cut.</p>
+<h3>What you will learn</h3><ul><li>How to type window sizes</li><li>How to read the cut list</li><li>How to plan bars, nets and threads</li><li>How to save and change settings</li></ul>
+<div class="tip"><b>Good to know.</b> All sizes are in <b>mm</b>. The tutorial takes about 3 minutes. You can open it again from the menu at any time.</div>
+<div class="care"><b>Always check.</b> The app is a helper. Before you cut or buy, check the result yourself.</div>`],
+['Type your window sizes',`<p>Find the box called <b>Sizes</b>. Type <b>one window on each line</b>. Always type the <b>width first</b>, then the <b>height</b>.</p>
+<svg viewBox="0 0 340 170" role="img" aria-label="A window with width 1220 and height 900"><rect x="50" y="20" width="220" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M60 148h200M60 148l8-5M60 148l8 5M260 148l-8-5M260 148l-8 5" stroke="var(--accent)" stroke-width="2" fill="none"/><text x="160" y="166" text-anchor="middle" font-size="14" fill="currentColor">Width 1220</text><path d="M300 28v94M300 28l-5 8M300 28l5 8M300 122l-5-8M300 122l5-8" stroke="var(--accent)" stroke-width="2" fill="none"/><text x="318" y="78" font-size="14" fill="currentColor" transform="rotate(90 318 78)" text-anchor="middle">Height 900</text></svg>
+<div class="ex"><span class="hd">All of these work</span><div><span>With a space</span><b>1220 900</b></div><div><span>With an x</span><b>1220x900</b></div><div><span>With a number</span><b>1. 1220x900</b></div><div><span>Two same windows</span><b>1220x900 x2</b></div></div>
+<div class="tip"><b>Tip.</b> If a line is wrong, a red message tells you the line number. The app does not guess.</div>`],
+['Cutting rules',`<p>A mesh piece is always <b>a little smaller</b> than the window. The box <b>Cutting rules</b> tells the app how much smaller.</p>
+<ul><li><b>Less (mm)</b> is how much to take off the window size.</li><li><b>Pieces</b> is how many of that part you cut for one window.</li></ul>
+<div class="ex"><span class="hd">Window 1220 × 900</span><div><span>SWidth: 1220 − 46</span><b>1174</b></div><div><span>SHeight: 900 − 26</span><b>874</b></div><div><span>Handle: 900 − 100</span><b>800</b></div><div><span>Net height: 900 − 34</span><b>866</b></div></div>
+<div class="tip"><b>Tip.</b> Your pieces are SWidth 2, SHeight 2, Handle 1, Net 1. You can change any number in the box. The app remembers it.</div>`],
+['Read the cut list',`<p>Under your sizes you see two boxes.</p>
+<h3>Each window</h3><p>One row for each window with its SWidth, SHeight and Handle sizes.</p>
+<h3>Total cut list</h3><p>All the windows added together. For example <code>1174 4</code> means <b>cut 4 pieces of 1174</b>. The <b>Copy</b> button under each part copies that list, so you can send it.</p>
+<div class="ex"><span class="hd">Example: two windows 1220 × 900</span><div><span>SWidth</span><b>1174 4</b></div><div><span>SHeight</span><b>874 4</b></div><div><span>Handle</span><b>800 2</b></div></div>
+<div class="tip"><b>Blue text</b> means the window is narrow and tall (width under 800 and height over 1200). Look at those twice.</div>`],
+['Net cutting',`<p>Tap <b>Net cutting</b> at the top. It shows the net for every window.</p>
+<ul><li><b>Net height</b> is the window height minus 34.</li><li><b>Net width</b> is the full width divided by 25.4. It uses the <b>full width</b>, with nothing taken off.</li></ul>
+<div class="ex"><span class="hd">Window 1220 × 900</span><div><span>Net height</span><b>866</b></div><div><span>Net width (1220 ÷ 25.4)</span><b>48.03</b></div></div>
+<p>Tap <b>Back to sections</b> to return.</p>`],
+['Section cuts: how many bars?',`<p>Tap <b>Section cuts</b>. It tells you <b>which pieces to cut from which bar</b>, so you waste less.</p>
+<h3>Set up (once for each part)</h3><ul><li><b>Bar sizes</b> are the lengths of the bars you use. Add or remove sizes.</li><li><b>Pieces</b> is how many bars you already have. <b>Leave it empty</b> and the app tells you how many to buy.</li><li><b>Blade cut</b> is the material the saw blade takes away at each cut.</li></ul>
+<h3>Read the result</h3><div class="ex"><span class="hd">One bar of 4575</span><div><span>Cut from one bar</span><b>1174 + 1174 + 1174</b></div><div><span>Left over</span><b>about 1050</b></div></div>
+<div class="strip" aria-hidden="true" style="margin-bottom:12px"><i style="width:25.7%"></i><i style="width:25.7%"></i><i style="width:25.7%"></i></div>
+<p>The solid blocks are your pieces. The striped end is what is left over. <b>Buy</b> means you must buy the bar. <b>Have</b> means you use a bar you already own.</p>`],
+['Threads',`<p>Tap <b>Threads</b>. It helps you cut the threads that slide the net.</p>
+<h3>How the app thinks</h3><ol style="margin:0 0 12px;padding-left:20px"><li>It takes the net height.</li><li>It takes off 100 more.</li><li>It divides what is left into <b>equal parts</b> between 230 and 320.</li></ol>
+<div class="ex"><span class="hd">Window 1220 × 900</span><div><span>Net height</span><b>866</b></div><div><span>866 − 100</span><b>766</b></div><div><span>766 ÷ 3 parts</span><b>255</b></div></div>
+<h3>Cutting threads list</h3><p>The first number is <b>height + width + 150</b>. Each next number is the first one <b>minus one part</b>. The last number is left out.</p>
+<div class="ex"><span class="hd">Window 1220 × 900</span><div><span>1.</span><b>2270</b></div><div><span>2.</span><b>2015</b></div></div>
+<p><b>Tick the box</b> after you cut each number. Ticked numbers get a line through them, so you do not lose your place.</p>
+<div class="tip"><b>Red row</b> means the size does not fit 230 to 320 as 1 or 3 or more parts, so the app divides by 3. <b>Cut together</b> shows two nets with the same parts and almost the same number. You can cut them at the same time.</div>`],
+['Menu, saving and settings',`<p>Tap the <b>☰ button</b> at the top right.</p>
+<ul><li><b>Text size</b> makes everything bigger or smaller.</li><li><b>Presets</b> saves your cutting rules and bar sizes under a name.</li><li><b>History</b> is the list of your old jobs. See the next part to learn how it works.</li><li><b>Colors</b> and <b>Theme</b> change how the app looks, including a black Super AMOLED theme.</li><li><b>AC</b> means <b>all clear</b>. It starts a new job. It always asks you first.</li></ul>
+<h3>How History works</h3><ol style="margin:0 0 12px;padding-left:20px"><li>Type the sizes for your job and finish cutting.</li><li>Tap <b>AC</b> in the menu, then tap <b>Yes</b>.</li><li>The app <b>saves your sizes in History by itself</b> and then clears the screen. There is no save button.</li><li>Later, open <b>☰ → History</b> and tap the job. Tap <b>Yes</b> and your sizes come back.</li></ol>
+<div class="care"><b>Careful.</b> Opening an old job <b>replaces</b> the sizes on the screen and does not save them. If you still need them, tap <b>AC</b> first. <b>Clear history</b> deletes all old jobs, and you cannot get them back.</div>
+<div class="care"><b>Everything is saved only in this browser.</b> If you clear the browser data or use another phone, your history and settings are gone. Keep your own copy of important jobs.</div>
+<div class="tip"><b>Last check.</b> Before you cut, take one window and work it out by hand. If your answer is the same as the app, you can trust the rest.</div>`]
+];
+let tstep=0;
+function drawTut(){
+  const [title,html]=STEPS[tstep];
+  $('tuth').textContent=`${tstep+1}. ${title}`;
+  $('tbody').innerHTML=html;
+  $('tdots').innerHTML=STEPS.map((x,i)=>`<i class="${i<=tstep?'on':''}${i===tstep?' now':''}"></i>`).join('');
+  $('tback').hidden=tstep===0;
+  $('tnext').textContent=tstep===STEPS.length-1?'Done':'Next';
+  $('tut').scrollTop=0;
+}
+$('tnext').onclick=()=>{if(tstep===STEPS.length-1)$('tut').close();else{tstep++;drawTut()}};
+$('tback').onclick=()=>{if(tstep>0){tstep--;drawTut()}};
+$('tclose').onclick=()=>$('tut').close();
+function openTut(){tstep=0;drawTut();$('tut').showModal()}
+
+
+// number keypad for the sizes box + digit keyboards for number fields
+(function(){
+  const ta=$('sizes'),kp=$('kp');
+  function show(){kp.hidden=false;kp.classList.add('on');document.body.classList.add('kpon')}
+  function hide(){kp.classList.remove('on');kp.hidden=true;document.body.classList.remove('kpon')}
+  ta.addEventListener('focus',show);
+  ta.addEventListener('click',show);
+  document.addEventListener('pointerdown',e=>{if(!kp.classList.contains('on'))return;if(e.target===ta||e.target.closest('#kp')||e.target.closest('section')===ta.closest('section'))return;hide()});
+  kp.addEventListener('pointerdown',e=>e.preventDefault()); // keep focus in the box
+  kp.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+    if(k==='done'){ta.blur();hide();return}
+    ta.focus({preventScroll:true});
+    let a=ta.selectionStart,z=ta.selectionEnd,v=ta.value;
+    if(k==='bs'){if(a===z&&a>0){v=v.slice(0,a-1)+v.slice(z);a--}else{v=v.slice(0,a)+v.slice(z)}z=a}
+    else{const ch=k==='nl'?'\n':k;v=v.slice(0,a)+ch+v.slice(z);a=z=a+ch.length}
+    ta.value=v;ta.setSelectionRange(a,a);
+    ta.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  // number fields: digits keypad on the phone
+  function fix(el){
+    if(!el||el.tagName!=='INPUT'||el.type!=='number'||el.getAttribute('inputmode'))return;
+    const whole=el.step==='1'||/^(q\d|own|new)/.test(el.id);
+    el.setAttribute('inputmode',whole?'numeric':'decimal');
+  }
+  document.querySelectorAll('input[type=number]').forEach(fix);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;fix(n);n.querySelectorAll&&n.querySelectorAll('input[type=number]').forEach(fix)}))).observe(document.body,{childList:true,subtree:true});
+})();
+const showCare=()=>{if(!$('care').open)$('care').showModal()};
+// first time only: show the tutorial right after the code is accepted, then the care popup
+const showFirst=()=>{
+  if(read('smartclTutSeen',false)){showCare();return}
+  write('smartclTutSeen',true);
+  $('tut').addEventListener('close',showCare,{once:true});
+  openTut();
+};
+if(document.documentElement.classList.contains('locked'))window.addEventListener('smartcl-unlocked',showFirst,{once:true});else showFirst();
+(function(){
+  var SECRET='CZYU5BPRFG6JGFVFHDJMNDGGPWNUQUMQ'; // base32 TOTP secret (SHA-1, 6 digits, 30 s)
+  var lk=document.getElementById('lk'),inp=document.getElementById('lk-in'),err=document.getElementById('lk-err');
+  function b32(t){
+    var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',bits=0,val=0,out=[];
+    t=t.replace(/=+$/,'').toUpperCase();
+    for(var i=0;i<t.length;i++){val=(val<<5)|A.indexOf(t[i]);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}
+    return new Uint8Array(out);
+  }
+  async function code(counter){
+    var key=await crypto.subtle.importKey('raw',b32(SECRET),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+    var buf=new ArrayBuffer(8),dv=new DataView(buf);
+    dv.setUint32(0,Math.floor(counter/4294967296));dv.setUint32(4,counter>>>0);
+    var h=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf)),o=h[19]&15;
+    var n=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3];
+    return ('000000'+(n%1000000)).slice(-6);
+  }
+  async function verify(v){
+    v=String(v).replace(/\D/g,'');if(v.length!==6)return false;
+    var c=Math.floor(Date.now()/30000);
+    for(var d=-1;d<=1;d++){if(await code(c+d)===v)return true} // 30 s clock drift either way
+    return false;
+  }
+  async function go(){
+    var good=false;
+    try{good=await verify(inp.value)}catch(e){err.textContent='This browser cannot check codes.';return}
+    if(good){
+      try{localStorage.setItem('smartcl-unlocked','1')}catch(e){}
+      document.documentElement.classList.remove('locked');
+      window.dispatchEvent(new Event('smartcl-unlocked'));
+    }else{
+      err.textContent='Wrong code';inp.value='';
+      lk.classList.remove('shake');void lk.offsetWidth;lk.classList.add('shake');
+    }
+  }
+  document.getElementById('lk-go').addEventListener('click',go);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+  inp.addEventListener('input',function(){if(inp.value.replace(/\D/g,'').length===6)go()});
+  if(document.documentElement.classList.contains('locked'))setTimeout(function(){inp.focus()},50);
+})();
+
+</script>
+
+</body></html>
